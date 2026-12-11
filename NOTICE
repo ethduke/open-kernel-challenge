@@ -72,3 +72,20 @@ BSD-3-Clause:
 
 Licence not stated in the files:
 - zhebrak: the SK_CEPI per-unit stream-K cost model used in the decode layer and MoE builds.
+
+--------------------------------------------------------------------------------
+
+Serving track (serving/)
+
+serving/sglang-297e54fd.patch is a unified diff against sgl-project/sglang
+(https://github.com/sgl-project/sglang, commit 297e54fd, v0.5.23), Copyright the SGLang
+authors, licensed under the Apache License 2.0. Its context and removed lines are SGLang's.
+
+The expert and attention kernels in the patch (okc_moe.py, okc_pf7.py, okc_attn.py) are
+adapted from the files in kernels/, so the credits listed above for those files apply to
+them as well.
+
+Techniques credited in the patch's comments, with no code copied:
+- lee101/openkernels: the 8-op E2M1 decode that uses a constant multiply as a bit gather.
+- vjeux/okc-2026: the swap-AB / register-A wgmma layout, the device-built tile plan and the
+  biggest-first order used by pf7.

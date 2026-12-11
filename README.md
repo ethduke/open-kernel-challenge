@@ -1,8 +1,37 @@
 # Open Kernel Challenge
 
-This repository contains my five final scored kernels for Muse Spark Open.
-Each Python file builds its CUDA kernels for one NVIDIA H200.
-The kernel track closed on 5 November 2026.
+This repository contains my final scored work for both tracks of the Open Kernel Challenge on Muse Spark Open.
+
+| Track | Hardware | Result | Files |
+|---|---|---|---|
+| Kernels, closed 5 November 2026 | One NVIDIA H200 | Overall rank 93 | [kernels/](kernels/) |
+| Serving, closed 20 November 2026 | Eight NVIDIA H200 | 1.672× stock SGLang | [serving/](serving/) |
+
+## Serving track
+
+[serving/sglang-297e54fd.patch](serving/sglang-297e54fd.patch) is my final scored patch to SGLang.
+It serves Muse Spark Open on eight NVIDIA H200 GPUs.
+The serving track closed on 20 November 2026.
+
+| Users | 1 | 4 | 16 | 32 |
+|---|---|---|---|---|
+| Speed-up over stock SGLang | 1.76× | 1.67× | 1.65× | 1.62× |
+
+The final score is **1.672×**, job `9243e804b03a4ba0`. The best public score is 4.494×.
+
+| Change | Score step |
+|---|---|
+| My kernel-track MoE and attention kernels in the server | First score, 1.331× |
+| Sequence-parallel prefill on Hopper | +14.8% |
+| Sliced pooler and unpooler at verify sizes | +3.7% |
+| Prompt lookup, sharded draft projection, fused collectives | +3.3% |
+| pf7 MoE kernel for mid-size prefills | +2.1% |
+
+[serving/README.md](serving/README.md) has the full results, the patch contents and what the top entries did that I missed.
+
+# Kernel track
+
+Each Python file in `kernels/` builds its CUDA kernels for one NVIDIA H200.
 
 ## Results
 
@@ -76,3 +105,10 @@ The source files retain their attribution comments.
 
 The repository uses [Apache License 2.0](LICENSE).
 [NOTICE](NOTICE) and the source files also contain the applicable MIT and BSD-3-Clause notices.
+
+# Runs and agent traces
+
+| Dataset | Contents |
+|---|---|
+| [paradigmxyz/muse-spark-open-kernel-challenge](https://huggingface.co/datasets/paradigmxyz/muse-spark-open-kernel-challenge) | The organizers' record of every scored run in both tracks, with code, flags and scores. My runs have `github_login` `ethduke`. |
+| [ethduke/okc-gpu-kernel-sglang-agent-traces](https://huggingface.co/datasets/ethduke/okc-gpu-kernel-sglang-agent-traces) | My coding-agent traces from both tracks, with judge runs, code edits and negative results. Licensed CC BY 4.0. |
